@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend-Lite Student Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="container">
+        <div class="login-card">
+            <h2>Ascend-Lite SIS Login</h2>
+            <p>Use any of the mock roles to proceed:</p>
+            <ul>
+                <li>**Admin:** admin / 1234</li>
+                <li>**Teacher:** teacher / 1234</li>
+                <li>**Student:** S001 / 1234</li>
+            </ul>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username (e.g., admin, teacher, S001)">
+                <input type="password" id="password" placeholder="Password (1234)">
+                <button type="submit">LOGIN</button>
+            </form>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <aside id="sidebar">
+            <h1 class="logo">Ascend-Lite</h1>
+            <nav id="main-nav">
+                </nav>
+        </aside>
+
+        <main id="main-content">
+            <div id="student-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3>Add/Edit Student Record</h3>
+                    <form id="student-form">
+                        <input type="hidden" id="student-id">
+                        <label>ID:</label><input type="text" id="form-id" required><br>
+                        <label>Name:</label><input type="text" id="form-name" required><br>
+                        <label>Grade:</label><input type="text" id="form-grade" required><br>
+                        <label>Email:</label><input type="email" id="form-email" required><br>
+                        <label>Fees Due:</label><input type="number" id="form-fees" required><br>
+                        <button type="submit" id="modal-submit-btn">Save Record</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="grade-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3>Update Grade for <span id="grade-modal-student-name"></span></h3>
+                    <form id="grade-form">
+                        <input type="hidden" id="grade-modal-student-id">
+                        <label for="subject-select">Subject:</label>
+                        <select id="subject-select" required></select><br>
+                        <label for="new-grade">New Grade:</label>
+                        <input type="number" id="new-grade" min="0" max="100" required><br>
+                        <button type="submit">Update Grade</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
